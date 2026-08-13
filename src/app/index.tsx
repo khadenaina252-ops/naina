@@ -1,98 +1,339 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { Ionicons } from "@expo/vector-icons";
+import { BlurView } from "expo-blur";
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import {
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <ImageBackground
+      source={require("../../assets/images/login-bg.png")}
+      style={styles.background}
+      resizeMode="cover"
+    >
+      <StatusBar style="light" />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      {/* Dark overlay */}
+      <View style={styles.overlay}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Header */}
+          <View style={styles.header}>
+            <View style={styles.logoCircle}>
+              <Ionicons name="home" size={30} color="#FFFFFF" />
+            </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+            <View>
+              <Text style={styles.brandName}>Smart Home</Text>
+              <Text style={styles.brandAI}>AI</Text>
+            </View>
+          </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          {/* Main Glass Card */}
+          <BlurView intensity={35} tint="dark" style={styles.glassCard}>
+            {/* AI Icon */}
+            <View style={styles.aiIconContainer}>
+              <LinearGradient
+                colors={["#2563EB", "#7C3AED"]}
+                style={styles.aiIconGradient}
+              >
+                <Ionicons name="sparkles" size={42} color="#FFFFFF" />
+              </LinearGradient>
+            </View>
+
+            <Text style={styles.title}>Your Home,</Text>
+
+            <Text style={styles.titleHighlight}>Smarter with AI</Text>
+
+            <Text style={styles.description}>
+              Experience intelligent home automation, smart security and
+              AI-powered assistance — all in one place.
+            </Text>
+
+            {/* Features */}
+            <View style={styles.featuresContainer}>
+              <View style={styles.featureItem}>
+                <View style={styles.featureIcon}>
+                  <Ionicons name="bulb-outline" size={21} color="#60A5FA" />
+                </View>
+
+                <Text style={styles.featureText}>Smart Control</Text>
+              </View>
+
+              <View style={styles.featureItem}>
+                <View style={styles.featureIcon}>
+                  <Ionicons
+                    name="shield-checkmark-outline"
+                    size={21}
+                    color="#60A5FA"
+                  />
+                </View>
+
+                <Text style={styles.featureText}>Secure</Text>
+              </View>
+
+              <View style={styles.featureItem}>
+                <View style={styles.featureIcon}>
+                  <Ionicons name="sparkles-outline" size={21} color="#60A5FA" />
+                </View>
+
+                <Text style={styles.featureText}>AI Powered</Text>
+              </View>
+            </View>
+
+            {/* Login Button */}
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={() => router.push("/login")}
+            >
+              <LinearGradient
+                colors={["#2563EB", "#4F46E5"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.loginButton}
+              >
+                <Text style={styles.loginText}>LOGIN</Text>
+
+                <Ionicons name="arrow-forward" size={21} color="#FFFFFF" />
+              </LinearGradient>
+            </TouchableOpacity>
+
+            {/* Register Button */}
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={styles.registerButton}
+              onPress={() => router.push("/register")}
+            >
+              <Text style={styles.registerText}>CREATE ACCOUNT</Text>
+            </TouchableOpacity>
+          </BlurView>
+
+          {/* Bottom Text */}
+          <View style={styles.bottomSection}>
+            <View style={styles.line} />
+
+            <Text style={styles.bottomText}>AI • IoT • Smart Living</Text>
+
+            <Text style={styles.version}>Smart Home AI</Text>
+          </View>
+        </ScrollView>
+      </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  background: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    width: "100%",
+    height: "100%",
   },
-  safeArea: {
+
+  overlay: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: "rgba(3, 7, 18, 0.58)",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 35,
   },
+
+  /* HEADER */
+
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 25,
+  },
+
+  logoCircle: {
+    width: 58,
+    height: 58,
+    borderRadius: 18,
+    backgroundColor: "rgba(37, 99, 235, 0.85)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+
+  brandName: {
+    color: "#FFFFFF",
+    fontSize: 24,
+    fontWeight: "700",
+  },
+
+  brandAI: {
+    color: "#60A5FA",
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 3,
+    marginTop: 2,
+  },
+
+  /* GLASS CARD */
+
+  glassCard: {
+    width: "100%",
+    borderRadius: 30,
+    overflow: "hidden",
+    padding: 25,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.18)",
+    backgroundColor: "rgba(15, 23, 42, 0.45)",
+  },
+
+  /* AI ICON */
+
+  aiIconContainer: {
+    alignItems: "center",
+    marginBottom: 20,
+  },
+
+  aiIconGradient: {
+    width: 82,
+    height: 82,
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowOpacity: 0.3,
+    shadowRadius: 15,
+    elevation: 8,
+  },
+
+  /* TEXT */
+
   title: {
-    textAlign: 'center',
+    color: "#FFFFFF",
+    fontSize: 34,
+    fontWeight: "800",
+    textAlign: "center",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  titleHighlight: {
+    color: "#60A5FA",
+    fontSize: 34,
+    fontWeight: "800",
+    textAlign: "center",
+    marginTop: 3,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  description: {
+    color: "#CBD5E1",
+    fontSize: 15,
+    lineHeight: 23,
+    textAlign: "center",
+    marginTop: 18,
+    marginBottom: 25,
+  },
+
+  /* FEATURES */
+
+  featuresContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 28,
+  },
+
+  featureItem: {
+    alignItems: "center",
+    width: "31%",
+  },
+
+  featureIcon: {
+    width: 45,
+    height: 45,
+    borderRadius: 15,
+    backgroundColor: "rgba(37, 99, 235, 0.18)",
+    borderWidth: 1,
+    borderColor: "rgba(96, 165, 250, 0.25)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 8,
+  },
+
+  featureText: {
+    color: "#E2E8F0",
+    fontSize: 12,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+
+  /* LOGIN */
+
+  loginButton: {
+    height: 56,
+    borderRadius: 17,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+  },
+
+  loginText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "800",
+    letterSpacing: 1,
+  },
+
+  /* REGISTER */
+
+  registerButton: {
+    height: 56,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.3)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 13,
+    backgroundColor: "rgba(255,255,255,0.06)",
+  },
+
+  registerText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+  },
+
+  /* BOTTOM */
+
+  bottomSection: {
+    alignItems: "center",
+    marginTop: 28,
+  },
+
+  line: {
+    width: 45,
+    height: 2,
+    backgroundColor: "#60A5FA",
+    borderRadius: 5,
+    marginBottom: 12,
+  },
+
+  bottomText: {
+    color: "#94A3B8",
+    fontSize: 12,
+    letterSpacing: 1.5,
+  },
+
+  version: {
+    color: "#64748B",
+    fontSize: 11,
+    marginTop: 7,
   },
 });

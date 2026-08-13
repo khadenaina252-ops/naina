@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "521826554921",
+    "project_id": "smarthomeautomation-6995d",
+    "storage_bucket": "smarthomeautomation-6995d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:521826554921:android:71194496cec6acd501f838",
+        "android_client_info": {
+          "package_name": "com.naina.smarthomeautomation"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRUEqaoyLSnTpZt2HlYDfBlclVx7MSseE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
