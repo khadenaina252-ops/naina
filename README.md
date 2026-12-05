@@ -1,56 +1,187 @@
-# Welcome to your Expo app 👋
+﻿# Smart Home Automation
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A smart home management application built with React Native, Expo, Firebase, and Python FastAPI. It provides a centralized interface to monitor simulated home conditions and control connected smart devices.
 
-## Get started
+## Project Overview
 
-1. Install dependencies
+Smart Home Automation aims to make home management easier through a modern mobile application with device controls, AI assistance, activity tracking, and a Python backend.
 
-   ```bash
-   npm install
-   ```
+**Project Type:** Academic / Portfolio Project  
+**Development Status:** In Progress  
+**Platform:** Android (Expo React Native)
 
-2. Start the app
+## Features
 
-   ```bash
-   npx expo start
-   ```
+- Firebase Authentication for user login and registration
+- Smart device controls:
+  - Living Room Light
+  - Fan
+  - Air Conditioner
+  - Door Lock
+- Dashboard for home device management
+- AI Assistant powered by OpenAI
+- Voice transcription API
+- Temperature and humidity monitoring (simulated values)
+- Energy consumption tracking (demo simulation)
+- Activity History
+- Notifications and Settings
+- Profile and Privacy & Security screens
+- Scenes for smart home actions
+- Python backend with FastAPI
+- Advanced webcam streaming endpoint using OpenCV
 
-In the output, you'll find options to open the app in a
+## Technology Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Frontend
+- React Native
+- Expo
+- TypeScript
+- Expo Router
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Backend
+- Python
+- FastAPI
+- OpenAI API
+- OpenCV
 
-## Get a fresh project
+### Database and Authentication
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Admin SDK
 
-When you're ready, run:
+## Project Structure
 
-```bash
-npm run reset-project
+```text
+SmartHomeAutomation/
+├── assets/
+├── src/
+│   ├── app/
+│   ├── theme/
+│   └── utils/
+├── backend/
+│   └── main.py
+├── app.json
+├── package.json
+├── eas.json
+└── README.md
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-### Other setup steps
+### 1. Clone the Repository
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone https://github.com/khadenaina252-ops/naina.git
+cd naina
+```
 
-## Learn more
+### 2. Install Frontend Dependencies
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3. Configure Firebase
 
-## Join the community
+- Create a Firebase project.
+- Enable Firebase Authentication.
+- Set up Cloud Firestore.
+- Configure the Firebase settings required by the application.
+- Add the required Android Firebase configuration file.
 
-Join our community of developers creating universal apps.
+Never share private Firebase service account credentials.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 4. Start the Frontend
+
+```bash
+npx expo start
+```
+
+Use an Android emulator or a compatible device to run the application.
+
+## Backend Setup
+
+### 1. Open the Backend Directory
+
+```bash
+cd backend
+```
+
+### 2. Install Python Dependencies
+
+```bash
+py -m pip install fastapi uvicorn python-dotenv openai firebase-admin python-multipart opencv-python
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the backend directory:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+GOOGLE_APPLICATION_CREDENTIALS=serviceAccountKey.json
+```
+
+Place your Firebase Admin SDK service account JSON file in the backend directory, or configure the credentials path using the environment variable.
+
+**Important:** Never upload `.env` or `serviceAccountKey.json` to GitHub.
+
+### 4. Run the Backend
+
+```bash
+py -m uvicorn main:app --reload
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Backend API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend status |
+| POST | `/chat` | AI Assistant |
+| POST | `/transcribe` | Voice transcription |
+| GET | `/camera/stream` | Webcam video stream |
+
+The webcam streaming endpoint is intended for local development and requires an accessible webcam.
+
+## Important Project Notes
+
+- Temperature, humidity, and energy values currently use simulation/demo logic. They are not readings from physical sensors.
+- Energy usage is currently session-based and may reset when the application reloads.
+- Device controls are implemented in the current software environment. Physical hardware integration is a future enhancement.
+- Live camera streaming requires the backend computer's webcam and is not a hosted camera feed.
+
+## Future Enhancements
+
+- Integration with physical IoT devices and sensors
+- Real-time temperature and humidity monitoring
+- Persistent energy consumption analytics
+- Improved security and notification features
+- Cloud deployment and live application demo
+- Expanded automation using smart home hardware
+
+## Author
+
+**Naina Khade**
+
+IT / Web Development Student  
+Nagpur, Maharashtra, India
+
+GitHub: [khadenaina252-ops](https://github.com/khadenaina252-ops)
+
+LinkedIn: [Naina Khade](https://linkedin.com/in/naina-khade-25579b3a5)
+
+---
+
+Developed as a Smart Home Automation project using modern mobile development, cloud services, and AI technologies.
