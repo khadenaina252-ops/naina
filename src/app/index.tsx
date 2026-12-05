@@ -44,7 +44,7 @@ export default function HomeScreen() {
             {/* AI Icon */}
             <View style={styles.aiIconContainer}>
               <LinearGradient
-                colors={["#2563EB", "#7C3AED"]}
+                colors={["#C026D3", "#7C3AED"]}
                 style={styles.aiIconGradient}
               >
                 <Ionicons name="sparkles" size={42} color="#FFFFFF" />
@@ -64,7 +64,7 @@ export default function HomeScreen() {
             <View style={styles.featuresContainer}>
               <View style={styles.featureItem}>
                 <View style={styles.featureIcon}>
-                  <Ionicons name="bulb-outline" size={21} color="#60A5FA" />
+                  <Ionicons name="bulb-outline" size={21} color="#F0ABFC" />
                 </View>
 
                 <Text style={styles.featureText}>Smart Control</Text>
@@ -75,7 +75,7 @@ export default function HomeScreen() {
                   <Ionicons
                     name="shield-checkmark-outline"
                     size={21}
-                    color="#60A5FA"
+                    color="#F0ABFC"
                   />
                 </View>
 
@@ -84,7 +84,7 @@ export default function HomeScreen() {
 
               <View style={styles.featureItem}>
                 <View style={styles.featureIcon}>
-                  <Ionicons name="sparkles-outline" size={21} color="#60A5FA" />
+                  <Ionicons name="sparkles-outline" size={21} color="#F0ABFC" />
                 </View>
 
                 <Text style={styles.featureText}>AI Powered</Text>
@@ -97,7 +97,7 @@ export default function HomeScreen() {
               onPress={() => router.push("/login")}
             >
               <LinearGradient
-                colors={["#2563EB", "#4F46E5"]}
+                colors={["#C026D3", "#7C3AED"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.loginButton}
@@ -141,9 +141,8 @@ const styles = StyleSheet.create({
 
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(3, 7, 18, 0.58)",
+    backgroundColor: "rgba(11, 7, 24, 0.72)",
   },
-
   scrollContent: {
     flexGrow: 1,
     justifyContent: "center",
@@ -164,7 +163,9 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 18,
-    backgroundColor: "rgba(37, 99, 235, 0.85)",
+    backgroundColor: "#6B21A8",
+    borderWidth: 1,
+    borderColor: "#D946EF",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
@@ -177,7 +178,7 @@ const styles = StyleSheet.create({
   },
 
   brandAI: {
-    color: "#60A5FA",
+    color: "#F0ABFC",
     fontSize: 14,
     fontWeight: "700",
     letterSpacing: 3,
@@ -192,8 +193,13 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     padding: 25,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.18)",
-    backgroundColor: "rgba(15, 23, 42, 0.45)",
+    borderColor: "rgba(217, 70, 239, 0.45)",
+    backgroundColor: "rgba(15, 12, 35, 0.82)",
+    shadowColor: "#D946EF",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.2,
+    shadowRadius: 14,
+    elevation: 7,
   },
 
   /* AI ICON */
@@ -224,7 +230,7 @@ const styles = StyleSheet.create({
   },
 
   titleHighlight: {
-    color: "#60A5FA",
+    color: "#E879F9",
     fontSize: 34,
     fontWeight: "800",
     textAlign: "center",
@@ -257,9 +263,9 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 15,
-    backgroundColor: "rgba(37, 99, 235, 0.18)",
+    backgroundColor: "rgba(139, 92, 246, 0.18)",
     borderWidth: 1,
-    borderColor: "rgba(96, 165, 250, 0.25)",
+    borderColor: "rgba(217, 70, 239, 0.40)",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 8,
@@ -296,11 +302,11 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 17,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.3)",
+    borderColor: "rgba(217, 70, 239, 0.55)",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 13,
-    backgroundColor: "rgba(255,255,255,0.06)",
+    backgroundColor: "rgba(124, 58, 237, 0.15)",
   },
 
   registerText: {
@@ -320,11 +326,10 @@ const styles = StyleSheet.create({
   line: {
     width: 45,
     height: 2,
-    backgroundColor: "#60A5FA",
+    backgroundColor: "#D946EF",
     borderRadius: 5,
     marginBottom: 12,
   },
-
   bottomText: {
     color: "#94A3B8",
     fontSize: 12,

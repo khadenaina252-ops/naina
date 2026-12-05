@@ -20,286 +20,230 @@ import { auth } from "../firebaseConfig";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
+  const [password, setPassword] = useState("");
 
-const [remember, setRemember] = useState(false);
-const [showPassword, setShowPassword] = useState(false);
+  const [remember, setRemember] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const handleLogin = async () => {
-  if (email.trim() === "" || password.trim() === "") {
-    Alert.alert(
-      "Missing Details",
-      "Please enter Email and Password."
-    );
-    return;
-  }
+    if (email.trim() === "" || password.trim() === "") {
+      Alert.alert("Missing Details", "Please enter Email and Password.");
+      return;
+    }
 
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
 
-    Alert.alert(
-      "Login Successful 🎉",
-      "Welcome to Smart Home",
-      [
+      Alert.alert("Login Successful 🎉", "Welcome to Smart Home", [
         {
           text: "OK",
           onPress: () => router.replace("/dashboard"),
         },
-      ]
-    );
-  } catch (error: any) {
-    Alert.alert(
-      "Login Failed",
-      "Invalid Email or Password"
-    );
+      ]);
+    } catch (error: any) {
+      Alert.alert("Login Failed", "Invalid Email or Password");
 
-    console.log(error.code);
-    console.log(error.message);
-  }
-};
+      console.log(error.code);
+      console.log(error.message);
+    }
+  };
 
   return (
-<ImageBackground
-  source={require("../../assets/images/login-bg.png")}
-  style={styles.background}
-  resizeMode="stretch"
->
+    <ImageBackground
+      source={require("../../assets/images/login-bg.png")}
+      style={styles.background}
+      resizeMode="stretch"
+    >
+      <View style={styles.overlay}>
+        <SafeAreaView style={styles.container}>
+          <View style={styles.card}>
+            <Text style={styles.logo}>🏠</Text>
 
-<View style={styles.overlay}>
+            <Text style={styles.title}>Smart Home AI</Text>
 
-<SafeAreaView style={styles.container}>
+            <Text style={styles.subtitle}>Welcome Back 👋</Text>
 
-<View style={styles.card}>
+            <View style={styles.inputBox}>
+              <Ionicons name="mail-outline" size={22} color="#fff" />
 
-<Text style={styles.logo}>🏠</Text>
+              <TextInput
+                placeholder="Email Address"
+                placeholderTextColor="#D1D5DB"
+                style={styles.input}
+                value={email}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                onChangeText={setEmail}
+              />
+            </View>
 
-<Text style={styles.title}>
-Smart Home AI
-</Text>
+            <View style={styles.inputBox}>
+              <Ionicons name="lock-closed-outline" size={22} color="#fff" />
 
-<Text style={styles.subtitle}>
-Welcome Back 👋
-</Text>
+              <TextInput
+                placeholder="Password"
+                placeholderTextColor="#D1D5DB"
+                secureTextEntry={!showPassword}
+                style={styles.input}
+                value={password}
+                onChangeText={setPassword}
+              />
 
-<View style={styles.inputBox}>
+              <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                <Ionicons
+                  name={showPassword ? "eye-outline" : "eye-off-outline"}
+                  size={22}
+                  color="#fff"
+                />
+              </TouchableOpacity>
+            </View>
 
-<Ionicons
-name="mail-outline"
-size={22}
-color="#fff"
-/>
+            <View style={styles.row}>
+              <View style={styles.remember}>
+                <Checkbox
+                  value={remember}
+                  onValueChange={setRemember}
+                  color="#C026D3"
+                />
 
-<TextInput
-placeholder="Email Address"
-placeholderTextColor="#D1D5DB"
-style={styles.input}
-value={email}
-keyboardType="email-address"
-autoCapitalize="none"
-onChangeText={setEmail}
-/>
+                <Text style={styles.rememberText}>Remember Me</Text>
+              </View>
 
-</View>
+              <TouchableOpacity>
+                <Text style={[styles.forgot, { color: "#F0ABFC" }]}>
+                  Forgot Password?
+                </Text>
+              </TouchableOpacity>
+            </View>
 
-<View style={styles.inputBox}>
+            <TouchableOpacity onPress={handleLogin}>
+              <LinearGradient
+                colors={["#C026D3", "#7C3AED"]}
+                style={styles.button}
+              >
+                <Text style={styles.buttonText}>LOGIN</Text>
+              </LinearGradient>
+            </TouchableOpacity>
 
-<Ionicons
-name="lock-closed-outline"
-size={22}
-color="#fff"
-/>
-
-<TextInput
-placeholder="Password"
-placeholderTextColor="#D1D5DB"
-secureTextEntry={!showPassword}
-style={styles.input}
-value={password}
-onChangeText={setPassword}
-/>
-
-<TouchableOpacity
-onPress={() =>
-setShowPassword(!showPassword)
-}
->
-
-<Ionicons
-name={
-showPassword
-? "eye-outline"
-: "eye-off-outline"
-}
-size={22}
-color="#fff"
-/>
-
-</TouchableOpacity>
-
-</View>
-
-<View style={styles.row}>
-
-<View style={styles.remember}>
-
-<Checkbox
-value={remember}
-onValueChange={setRemember}
-color="#2563EB"
-/>
-
-<Text style={styles.rememberText}>
-Remember Me
-</Text>
-
-</View>
-
-<TouchableOpacity>
-
-<Text style={styles.forgot}>
-Forgot Password?
-</Text>
-
-</TouchableOpacity>
-
-</View>
-
-<TouchableOpacity
-onPress={handleLogin}
->
-
-<LinearGradient
-colors={["#2563EB","#4F46E5"]}
-style={styles.button}
->
-
-<Text style={styles.buttonText}>
-LOGIN
-</Text>
-
-</LinearGradient>
-
-</TouchableOpacity>
-
-<TouchableOpacity
-onPress={() =>
-router.replace("/register")
-}
->
-
-<Text style={styles.link}>
-Don't have an account?
-
-
-<Text style={{color:"#60A5FA"}}>
-
- Sign Up
-
-</Text>
-
-</Text>
-
-</TouchableOpacity>
-
-</View>
-
-</SafeAreaView>
-
-</View>
-
-</ImageBackground>
-);
+            <TouchableOpacity onPress={() => router.replace("/register")}>
+              <Text style={styles.link}>
+                Don't have an account?
+                <Text style={{ color: "#F0ABFC" }}>Sign Up</Text>
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </View>
+    </ImageBackground>
+  );
 }
 
 const styles = StyleSheet.create({
- background: {
-  flex: 1,
-  justifyContent: "center",
-},
+  background: {
+    flex: 1,
+    justifyContent: "center",
+  },
 
-overlay: {
-  flex: 1,
-  backgroundColor: "rgba(0,0,0,0.20)",
-},
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.20)",
+  },
 
-card: {
-  width: "95%",
-  backgroundColor: "rgba(18,24,38,0.72)",
-  borderRadius: 30,
-  padding: 28,
-  borderWidth: 1,
-  borderColor: "rgba(255,255,255,0.15)",
-},
-logo: {
-  fontSize: 60,
-  textAlign: "center",
-  marginBottom: 15,
-},
+  card: {
+    width: "95%",
+    backgroundColor: "rgba(15, 12, 35, 0.92)",
+    borderRadius: 28,
+    padding: 25,
+    borderWidth: 1,
+    borderColor: "rgba(217, 70, 239, 0.55)",
+    elevation: 8,
+    shadowColor: "#D946EF",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.22,
+    shadowRadius: 12,
+  },
 
-inputBox: {
-  flexDirection: "row",
-  alignItems: "center",
-  backgroundColor: "rgba(255,255,255,0.18)",
-  borderRadius: 15,
-  paddingHorizontal: 15,
-  marginTop: 18,
-},
+  logo: {
+    fontSize: 60,
+    textAlign: "center",
+    marginBottom: 15,
+  },
 
-row: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  marginTop: 20,
-},
+  inputBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "rgba(139, 92, 246, 0.16)",
+    borderRadius: 15,
+    paddingHorizontal: 15,
+    marginTop: 18,
+    borderWidth: 1,
+    borderColor: "rgba(192, 38, 211, 0.35)",
+  },
 
-remember: {
-  flexDirection: "row",
-  alignItems: "center",
-},
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 20,
+    gap: 8,
+  },
 
-rememberText: {
-  color: "#fff",
-  marginLeft: 8,
-},
+  remember: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
 
-forgot: {
-  color: "#60A5FA",
-  fontWeight: "600",
-},
+  rememberText: {
+    color: "#fff",
+    marginLeft: 8,
+  },
+
+  forgot: {
+    color: "#60A5FA",
+    fontWeight: "600",
+  },
   container: {
-  flex: 1,
-  justifyContent: "center",
-  alignItems: "center",
-  paddingHorizontal: 20,
-},
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 20,
+  },
 
   title: {
     color: "#FFFFFF",
-    fontSize: 32,
-    fontWeight: "bold",
+    fontSize: 30,
+    fontWeight: "800",
     textAlign: "center",
+    letterSpacing: 0.3,
   },
 
   subtitle: {
-    color: "#94A3B8",
+    color: "#C4B5FD",
     textAlign: "center",
     marginTop: 8,
-    marginBottom: 35,
+    marginBottom: 28,
     fontSize: 16,
   },
 
   input: {
-  flex: 1,
-  color: "#fff",
-  paddingVertical: 15,
-  paddingHorizontal: 12,
-  fontSize: 16,
-},
+    flex: 1,
+    color: "#fff",
+    paddingVertical: 15,
+    paddingHorizontal: 12,
+    fontSize: 16,
+  },
+
   button: {
-    backgroundColor: "#2563EB",
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: "center",
-    marginTop: 10,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: "rgba(240, 171, 252, 0.4)",
+    elevation: 5,
+    shadowColor: "#D946EF",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
 
   buttonText: {

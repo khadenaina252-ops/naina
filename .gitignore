@@ -41,3 +41,14 @@ example
 # generated native folders
 /ios
 /android
+
+.env
+backend/.env
+# Firebase private credentials
+**/serviceAccountKey.json
+
+# Python generated files
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/

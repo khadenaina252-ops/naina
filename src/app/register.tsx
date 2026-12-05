@@ -22,291 +22,206 @@ import { doc, setDoc } from "firebase/firestore";
 import { auth, db } from "../firebaseConfig";
 
 export default function RegisterScreen() {
- const [name, setName] = useState("");
+  const [name, setName] = useState("");
 
- const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("");
 
- const [password, setPassword] = useState("");
+  const [password, setPassword] = useState("");
 
- const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
- const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
- const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
- const [agree, setAgree] = useState(false);
+  const [agree, setAgree] = useState(false);
 
   const handleRegister = async () => {
-  if (
-    name.trim() === "" ||
-    email.trim() === "" ||
-    password.trim() === "" ||
-    confirmPassword.trim() === ""
-  ) {
-    Alert.alert("Missing Details", "Please fill all fields.");
-    return;
-  }
+    if (
+      name.trim() === "" ||
+      email.trim() === "" ||
+      password.trim() === "" ||
+      confirmPassword.trim() === ""
+    ) {
+      Alert.alert("Missing Details", "Please fill all fields.");
+      return;
+    }
 
-  if (!agree) {
-    Alert.alert(
-      "Terms Required",
-      "Please accept Terms & Conditions."
-    );
-    return;
-  }
+    if (!agree) {
+      Alert.alert("Terms Required", "Please accept Terms & Conditions.");
+      return;
+    }
 
-  if (password !== confirmPassword) {
-    Alert.alert(
-      "Password Error",
-      "Passwords do not match."
-    );
-    return;
-  }
+    if (password !== confirmPassword) {
+      Alert.alert("Password Error", "Passwords do not match.");
+      return;
+    }
 
-  if (password.length < 6) {
-    Alert.alert(
-      "Weak Password",
-      "Password must be at least 6 characters."
-    );
-    return;
-  }
+    if (password.length < 6) {
+      Alert.alert("Weak Password", "Password must be at least 6 characters.");
+      return;
+    }
 
-  try {
-    const userCredential = await createUserWithEmailAndPassword(
-  auth,
-  email,
-  password
-);
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
 
-const user = userCredential.user;
+      const user = userCredential.user;
 
-await setDoc(doc(db, "users", user.uid), {
-  name: name,
-  email: email,
-  profileImage: "",
-  temperature: "Not Set",
-  humidity: "Not Set",
-  createdAt: new Date().toISOString(),
-});
+      await setDoc(doc(db, "users", user.uid), {
+        name: name,
+        email: email,
+        profileImage: "",
+        temperature: "Not Set",
+        humidity: "Not Set",
+        createdAt: new Date().toISOString(),
+      });
 
-    Alert.alert(
-      "Success 🎉",
-      "Account Created Successfully",
-      [
+      Alert.alert("Success 🎉", "Account Created Successfully", [
         {
           text: "OK",
           onPress: () => router.replace("/login"),
         },
-      ]
-    );
-  } catch (error: any) {
-    Alert.alert("Registration Failed", error.message);
-  }
-};
- return (
+      ]);
+    } catch (error: any) {
+      Alert.alert("Registration Failed", error.message);
+    }
+  };
+  return (
+    <ImageBackground
+      source={require("../../assets/images/login-bg.png")}
+      style={styles.background}
+      resizeMode="stretch"
+    >
+      <View style={styles.overlay}>
+        <SafeAreaView style={styles.container}>
+          <View style={styles.card}>
+            <Text style={styles.logo}>🏠</Text>
 
-<ImageBackground
-source={require("../../assets/images/login-bg.png")}
-style={styles.background}
-resizeMode="stretch"
->
+            <Text style={styles.title}>Create Account</Text>
 
-<View style={styles.overlay}>
+            <Text style={styles.subtitle}>Smart Home AI</Text>
 
-<SafeAreaView style={styles.container}>
+            <View style={styles.inputBox}>
+              <Ionicons name="person-outline" size={22} color="#fff" />
 
-<View style={styles.card}>
+              <TextInput
+                placeholder="Full Name"
+                placeholderTextColor="#D1D5DB"
+                style={styles.input}
+                value={name}
+                onChangeText={setName}
+              />
+            </View>
 
-<Text style={styles.logo}>
-🏠
-</Text>
+            <View style={styles.inputBox}>
+              <Ionicons name="mail-outline" size={22} color="#fff" />
 
-<Text style={styles.title}>
-Create Account
-</Text>
+              <TextInput
+                placeholder="Email Address"
+                placeholderTextColor="#D1D5DB"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                style={styles.input}
+                value={email}
+                onChangeText={setEmail}
+              />
+            </View>
 
-<Text style={styles.subtitle}>
-Smart Home AI
-</Text>
+            <View style={styles.inputBox}>
+              <Ionicons name="lock-closed-outline" size={22} color="#fff" />
 
-<View style={styles.inputBox}>
+              <TextInput
+                placeholder="Password"
+                placeholderTextColor="#D1D5DB"
+                secureTextEntry={!showPassword}
+                style={styles.input}
+                value={password}
+                onChangeText={setPassword}
+              />
 
-<Ionicons
-name="person-outline"
-size={22}
-color="#fff"
-/>
+              <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                <Ionicons
+                  name={showPassword ? "eye-outline" : "eye-off-outline"}
+                  size={22}
+                  color="#fff"
+                />
+              </TouchableOpacity>
+            </View>
 
-<TextInput
-placeholder="Full Name"
-placeholderTextColor="#D1D5DB"
-style={styles.input}
-value={name}
-onChangeText={setName}
-/>
+            <View style={styles.inputBox}>
+              <Ionicons
+                name="shield-checkmark-outline"
+                size={22}
+                color="#fff"
+              />
 
-</View>
+              <TextInput
+                placeholder="Confirm Password"
+                placeholderTextColor="#D1D5DB"
+                secureTextEntry={!showConfirmPassword}
+                style={styles.input}
+                value={confirmPassword}
+                onChangeText={setConfirmPassword}
+              />
 
-<View style={styles.inputBox}>
+              <TouchableOpacity
+                onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+              >
+                <Ionicons
+                  name={showConfirmPassword ? "eye-outline" : "eye-off-outline"}
+                  size={22}
+                  color="#fff"
+                />
+              </TouchableOpacity>
+            </View>
 
-<Ionicons
-name="mail-outline"
-size={22}
-color="#fff"
-/>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                marginTop: 18,
+              }}
+            >
+              <Checkbox
+                value={agree}
+                onValueChange={setAgree}
+                color="#2563EB"
+              />
 
-<TextInput
-placeholder="Email Address"
-placeholderTextColor="#D1D5DB"
-keyboardType="email-address"
-autoCapitalize="none"
-style={styles.input}
-value={email}
-onChangeText={setEmail}
-/>
+              <Text
+                style={{
+                  color: "#fff",
+                  marginLeft: 10,
+                }}
+              >
+                I agree to Terms & Conditions
+              </Text>
+            </View>
 
-</View>
+            <TouchableOpacity onPress={handleRegister}>
+              <LinearGradient
+                colors={["#C026D3", "#7C3AED"]}
+                style={styles.button}
+              >
+                <Text style={styles.buttonText}>CREATE ACCOUNT</Text>
+              </LinearGradient>
+            </TouchableOpacity>
 
-<View style={styles.inputBox}>
-
-<Ionicons
-name="lock-closed-outline"
-size={22}
-color="#fff"
-/>
-
-<TextInput
-placeholder="Password"
-placeholderTextColor="#D1D5DB"
-secureTextEntry={!showPassword}
-style={styles.input}
-value={password}
-onChangeText={setPassword}
-/>
-
-<TouchableOpacity
-onPress={() => setShowPassword(!showPassword)}
->
-
-<Ionicons
-name={showPassword ? "eye-outline" : "eye-off-outline"}
-size={22}
-color="#fff"
-/>
-
-</TouchableOpacity>
-
-</View>
-
-<View style={styles.inputBox}>
-
-<Ionicons
-name="shield-checkmark-outline"
-size={22}
-color="#fff"
-/>
-
-<TextInput
-placeholder="Confirm Password"
-placeholderTextColor="#D1D5DB"
-secureTextEntry={!showConfirmPassword}
-style={styles.input}
-value={confirmPassword}
-onChangeText={setConfirmPassword}
-/>
-
-<TouchableOpacity
-onPress={() =>
-setShowConfirmPassword(!showConfirmPassword)
-}
->
-
-<Ionicons
-name={
-showConfirmPassword
-? "eye-outline"
-: "eye-off-outline"
-}
-size={22}
-color="#fff"
-/>
-
-</TouchableOpacity>
-
-</View>
-
-<View
-style={{
-flexDirection:"row",
-alignItems:"center",
-marginTop:18,
-}}
->
-
-<Checkbox
-value={agree}
-onValueChange={setAgree}
-color="#2563EB"
-/>
-
-<Text
-style={{
-color:"#fff",
-marginLeft:10,
-}}
->
-
-I agree to Terms & Conditions
-
-</Text>
-
-</View>
-
-<TouchableOpacity
-onPress={handleRegister}
->
-
-<LinearGradient
-colors={["#2563EB","#4F46E5"]}
-style={styles.button}
->
-
-<Text style={styles.buttonText}>
-
-CREATE ACCOUNT
-
-</Text>
-
-</LinearGradient>
-
-</TouchableOpacity>
-
-<TouchableOpacity
-onPress={() => router.replace("/login")}
->
-
-<Text style={styles.link}>
-
-Already have an account?
-
-<Text style={{color:"#60A5FA"}}>
-
- Login
-
-</Text>
-
-</Text>
-
-</TouchableOpacity>
-
-</View>
-
-</SafeAreaView>
-
-</View>
-
-</ImageBackground>
- );
+            <TouchableOpacity onPress={() => router.replace("/login")}>
+              <Text style={styles.link}>
+                Already have an account?
+                <Text style={{ color: "#60A5FA" }}>Login</Text>
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </View>
+    </ImageBackground>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -329,11 +244,16 @@ const styles = StyleSheet.create({
 
   card: {
     width: "95%",
-    backgroundColor: "rgba(18,24,38,0.72)",
-    borderRadius: 30,
-    padding: 28,
+    backgroundColor: "rgba(15, 12, 35, 0.92)",
+    borderRadius: 28,
+    padding: 25,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
+    borderColor: "rgba(217, 70, 239, 0.55)",
+    elevation: 8,
+    shadowColor: "#D946EF",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.22,
+    shadowRadius: 12,
   },
 
   logo: {
@@ -350,7 +270,7 @@ const styles = StyleSheet.create({
   },
 
   subtitle: {
-    color: "#CBD5E1",
+    color: "#C4B5FD",
     fontSize: 16,
     textAlign: "center",
     marginTop: 8,
@@ -360,10 +280,12 @@ const styles = StyleSheet.create({
   inputBox: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.18)",
+    backgroundColor: "rgba(139, 92, 246, 0.16)",
     borderRadius: 15,
     paddingHorizontal: 15,
     marginTop: 18,
+    borderWidth: 1,
+    borderColor: "rgba(192, 38, 211, 0.35)",
   },
 
   input: {
@@ -377,8 +299,15 @@ const styles = StyleSheet.create({
   button: {
     marginTop: 25,
     paddingVertical: 16,
-    borderRadius: 15,
+    borderRadius: 16,
     alignItems: "center",
+    borderWidth: 1,
+    borderColor: "rgba(240, 171, 252, 0.4)",
+    elevation: 5,
+    shadowColor: "#D946EF",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
 
   buttonText: {
