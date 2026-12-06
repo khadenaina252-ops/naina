@@ -30,21 +30,38 @@ Smart Home Automation aims to make home management easier through a modern mobil
 - Python backend with FastAPI
 - Advanced webcam streaming endpoint using OpenCV
 
+## Application Screenshots
+
+### Smart Home Dashboard
+
+![Smart Home Dashboard](screenshots/dashboard.png)
+
+### Environment Monitoring
+
+![Environment Monitoring](screenshots/environment.png)
+
+### AI Assistant
+
+![AI Assistant](screenshots/ai-assistant.png)
+
 ## Technology Stack
 
 ### Frontend
+
 - React Native
 - Expo
 - TypeScript
 - Expo Router
 
 ### Backend
+
 - Python
 - FastAPI
 - OpenAI API
 - OpenCV
 
 ### Database and Authentication
+
 - Firebase Authentication
 - Cloud Firestore
 - Firebase Admin SDK
@@ -146,12 +163,12 @@ http://127.0.0.1:8000/docs
 
 ## Backend API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Backend status |
-| POST | `/chat` | AI Assistant |
-| POST | `/transcribe` | Voice transcription |
-| GET | `/camera/stream` | Webcam video stream |
+| Method | Endpoint         | Description         |
+| ------ | ---------------- | ------------------- |
+| GET    | `/`              | Backend status      |
+| POST   | `/chat`          | AI Assistant        |
+| POST   | `/transcribe`    | Voice transcription |
+| GET    | `/camera/stream` | Webcam video stream |
 
 The webcam streaming endpoint is intended for local development and requires an accessible webcam.
 
